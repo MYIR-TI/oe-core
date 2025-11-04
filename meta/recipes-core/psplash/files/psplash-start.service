@@ -6,7 +6,7 @@ ConditionFileIsExecutable=/usr/bin/psplash
 
 [Service]
 Type=notify
-ExecStart=/usr/bin/psplash
+ExecStart=/usr/bin/psplash -f 1
 RemainAfterExit=yes
 
 [Install]
