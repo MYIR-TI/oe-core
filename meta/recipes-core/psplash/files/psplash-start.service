@@ -6,7 +6,7 @@ ConditionFileIsExecutable=/usr/bin/psplash
 
 [Service]
 Type=notify
-ExecStart=/usr/bin/psplash -f 1
+ExecStart=/bin/sh -c 'if [ -n "$PSPLASH_FB" ]; then FB="$PSPLASH_FB"; elif [ -e /dev/fb1 ]; then FB=/dev/fb1; elif [ -e /dev/fb0 ]; then FB=/dev/fb0; else echo "No framebuffer device found"; exit 1; fi; FRAMEBUFFER="$FB" exec /usr/bin/psplash'
 RemainAfterExit=yes
 
 [Install]

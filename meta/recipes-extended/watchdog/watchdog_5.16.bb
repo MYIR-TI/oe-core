@@ -43,7 +43,7 @@ SYSTEMD_SERVICE:${PN} = "watchdog.service"
 SYSTEMD_SERVICE:${PN}-keepalive = "wd_keepalive.service"
 # When using systemd, consider making use of internal watchdog support of systemd.
 # See RuntimeWatchdogSec in /etc/systemd/system.conf.
-SYSTEMD_AUTO_ENABLE = "enable"
+SYSTEMD_AUTO_ENABLE = "disable"
 
 do_install:append() {
 	install -d ${D}${systemd_system_unitdir}
